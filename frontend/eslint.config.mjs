@@ -10,12 +10,14 @@ const eslintConfig = defineConfig([
       // Standard client-side data fetching on mount
       "react-hooks/set-state-in-effect": "off",
       "@next/next/no-img-element": "warn",
+      "@typescript-eslint/no-explicit-any": "off",
     },
   },
   globalIgnores([
     ".next/**",
     "out/**",
     "build/**",
+    "android/**",
     "next-env.d.ts",
   ]),
 ]);

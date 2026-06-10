@@ -17,7 +17,7 @@ timeout /t 3 /nobreak
 
 REM Start Frontend in another terminal
 echo [2/2] Starting Frontend on http://localhost:3000...
-start cmd /k "cd frontend && npm run dev"
+start cmd /k "cd frontend && npm run dev -- --hostname 0.0.0.0"
 
 echo.
 echo ========================================

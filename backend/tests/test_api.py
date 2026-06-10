@@ -1,5 +1,6 @@
 """API tests with in-memory SQLite."""
 
+from datetime import datetime, timedelta
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
@@ -143,9 +144,6 @@ def test_product_discount_calculation(client: TestClient):
             "description": "Demo",
         },
     )
-
-    from datetime import datetime, timedelta
-    
     # 1. Expiry in 2 days -> High discount (50% off)
     expiry_2d = (datetime.now() + timedelta(days=2)).isoformat()
     p1 = client.post(
@@ -293,7 +291,7 @@ def test_order_flow(client: TestClient):
             "original_price": 200.0,
             "manufacturing_date": "2026-05-01T00:00:00",
             "quantity": 10,
-            "expiry_date": "2026-06-10T00:00:00",
+            "expiry_date": (datetime.now() + timedelta(days=5)).strftime("%Y-%m-%dT%H:%M:%S"),
             "category": "PRODUCE",
             "front_image_url": "https://via.placeholder.com/300x300?text=Apples+Front",
             "expiry_image_url": "https://via.placeholder.com/300x300?text=Apples+Expiry",
@@ -528,7 +526,7 @@ def test_product_ai_forecast(client: TestClient):
             "original_price": 120.0,
             "manufacturing_date": "2026-05-01T00:00:00",
             "quantity": 12,
-            "expiry_date": "2026-06-10T00:00:00",
+            "expiry_date": (datetime.now() + timedelta(days=5)).strftime("%Y-%m-%dT%H:%M:%S"),
             "category": "DAIRY",
             "front_image_url": "https://via.placeholder.com/300x300?text=Yogurt+Front",
             "expiry_image_url": "https://via.placeholder.com/300x300?text=Yogurt+Expiry",
@@ -621,7 +619,7 @@ def test_ai_inventory_intelligence(client: TestClient):
             "original_price": 80.0,
             "manufacturing_date": "2026-05-01T00:00:00",
             "quantity": 10,
-            "expiry_date": "2026-06-05T00:00:00",
+            "expiry_date": (datetime.now() + timedelta(days=5)).strftime("%Y-%m-%dT%H:%M:%S"),
             "category": "DAIRY",
             "front_image_url": "https://via.placeholder.com/300x300?text=Milk+Front",
             "expiry_image_url": "https://via.placeholder.com/300x300?text=Milk+Expiry",

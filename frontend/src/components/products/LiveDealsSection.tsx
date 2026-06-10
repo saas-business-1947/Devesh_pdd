@@ -19,10 +19,6 @@ export default function LiveDealsSection() {
   const { triggerConfetti } = useConfetti();
   const { playPopSound } = useSound();
 
-  useEffect(() => {
-    fetchDeals();
-  }, [activeCategory]);
-
   const fetchDeals = async () => {
     setLoading(true);
     try {
@@ -37,6 +33,10 @@ export default function LiveDealsSection() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchDeals();
+  }, [activeCategory]);
 
   const handleReserve = async (id: string, e?: React.MouseEvent) => {
     playPopSound();

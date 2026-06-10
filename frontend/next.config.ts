@@ -8,8 +8,8 @@ const withPWA = withPWAInit({
 });
 
 const nextConfig: NextConfig = {
-  output: "export",
-  allowedDevOrigins: ["10.145.255.106", "localhost", "127.0.0.1"],
+  output: process.env.NODE_ENV === "production" ? "export" : undefined,
+  allowedDevOrigins: ["10.11.177.184", "10.145.255.106", "localhost", "127.0.0.1"],
   images: {
     unoptimized: true,
     remotePatterns: [

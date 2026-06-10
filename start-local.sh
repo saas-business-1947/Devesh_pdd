@@ -18,7 +18,7 @@ sleep 3
 
 # Start Frontend
 echo "[2/2] Starting Frontend on http://localhost:3000..."
-(cd frontend && npm run dev) &
+(cd frontend && npm run dev -- --hostname 0.0.0.0) &
 FRONTEND_PID=$!
 
 echo ""

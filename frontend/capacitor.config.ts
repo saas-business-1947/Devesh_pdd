@@ -5,8 +5,8 @@ const config: CapacitorConfig = {
   appName: 'ExpiryGo',
   webDir: 'out',
   server: {
-    androidScheme: 'https',
-    url: 'https://app-yemk.onrender.com',
+    androidScheme: 'http',
+    url: 'http://localhost:3000',
     cleartext: true
   },
   android: {

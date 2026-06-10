@@ -968,7 +968,7 @@ export default function ShopDashboardOverview() {
 
               // Generate Smart Insights Feed Recommendations
               const dynamicInsights = [];
-              const daysLeft = Math.max(0.1, (new Date(product.expiry_date).getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+              const daysLeft = Math.max(0.1, (new Date(product.expiry_date).getTime() - nowMs) / (1000 * 60 * 60 * 24));
               const currentDiscountPct = Math.round(((product.original_price - product.discount_price) / product.original_price) * 100);
               
               if (forecast.spoilage_risk_score === "High") {
@@ -1521,7 +1521,7 @@ export default function ShopDashboardOverview() {
               Model Diagnostics
             </h3>
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-6">
-              Reviewing coefficients, training convergence, and accuracy of your shop's forecasting model.
+              Reviewing coefficients, training convergence, and accuracy of your shop&apos;s forecasting model.
             </p>
 
             {loadingDiagnostics ? (
